@@ -11,6 +11,12 @@ General
 * Thus, the upgrading effort is low.
 
 
+Upstream changes
+----------------
+
+* This plugin inherits from the Redis cache store (`\cachestore_redis`) and from the Redis session handler (`\core\session\redis`) of Moodle core to connect to the Redis servers in exactly the same way as Moodle core does. `classes/local/store.php` reads the protected property `$redis`, `classes/local/sessionhandler.php` reads the protected properties `$host`, `$database` and `$connection` and calls `connect_to_redis()`. Check with each Moodle major version if these properties and this method still exist and still work the same way.
+
+
 Automated tests
 ---------------
 
